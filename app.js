@@ -181,7 +181,11 @@ function localApi(path, options = {}) {
   return db[collection];
 }
 
-let useLocalFallback = window.location.protocol === 'file:';
+let useLocalFallback =
+  window.location.protocol === 'file:' ||
+  window.location.hostname.endsWith('.github.io') ||
+  window.location.hostname.endsWith('.netlify.app') ||
+  window.location.hostname.endsWith('.pages.dev');
 
 async function api(path, options = {}) {
   if (useLocalFallback) {
@@ -1138,6 +1142,8 @@ document.addEventListener('DOMContentLoaded', () => {
   state.view = getInitialView();
   syncNavActive(state.view);
   setUrlHash(state.view);
+  $('#viewTitle').textContent = VIEW_TITLES[state.view] || 'Hospital Dashboard';
+  $('#primaryActionBtn').textContent = PRIMARY_ACTIONS[state.view] || '+ New Record';
 
   window.addEventListener('hashchange', () => {
     const hashView = window.location.hash.replace(/^#/, '').trim();
