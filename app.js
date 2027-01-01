@@ -183,6 +183,7 @@ function localApi(path, options = {}) {
 
 let useLocalFallback =
   window.location.protocol === 'file:' ||
+  window.location.hostname === 'mifrah.commandercity.org' ||
   window.location.hostname.endsWith('.github.io') ||
   window.location.hostname.endsWith('.netlify.app') ||
   window.location.hostname.endsWith('.pages.dev');
