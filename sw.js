@@ -1,10 +1,12 @@
-const CACHE_NAME = 'medcore-hms-v3';
+const CACHE_NAME = 'medcore-hms-v4';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=3',
-  './app.js?v=3',
-  './manifest.json'
+  './styles.css?v=4',
+  './app.js?v=4',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
